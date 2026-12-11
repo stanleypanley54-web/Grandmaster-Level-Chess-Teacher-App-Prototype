@@ -1,4 +1,28 @@
-# Grandmaster Chess Coach v0.4 — live opponent + study clock
+# Grandmaster Chess Coach v0.5
+
+## Run locally
+
+Install the dependencies with `npm install --no-package-lock`, then run `npm start`. The static app is built into `dist/` and served on port 8765. On Codex Cloud, add port 8765 under **Edit Environment → HTTP Previews** and apply the change to the current chat if prompted.
+
+The original v0.4 app is preserved on the local `prototype-v0.4` branch at commit `21945d0`. The upgraded app uses the existing IndexedDB database and schema-2 backup format. Back up your profile from **Progress** before deployment if you use the existing hosted app. Browser storage is specific to each origin, so the Cloud preview starts with its own profile unless you import a backup.
+
+## How to train
+
+- **Play** shows your coach’s assessment and Black’s reply in separate cards. Expand **Compare continuations** to see the lines the engine searched. Black’s card points out concrete consequences such as check, a capture, or a newly attacked piece.
+- **Coach** controls teaching level, feedback frequency and opponent strength independently. Guided uses plain language and board cues, Club shows more calculation, and Independent gives you room to work before opening the analysis. Challenge mode skips automatic grading. Engine think time controls the search budget.
+- **Practice** mixes exercises with positions from your own games. Try a move before opening a hint or revealing the answer. An independent solve schedules the next review farther out. An assisted solve, reveal or missed first attempt comes back sooner. The same page shows recent feedback.
+- **Analysis** studies the live position on demand, leaving the engine free for your next turn during ordinary play. **Progress** retains exports, local game history and the study clock.
+
+Stockfish compares candidate lines at a finite search budget. A suggested move is one answer supported by that search, and a recurring theme is an observation from your games. The app measures review outcomes and independent solves. It has no validated rating or measure of learning gains.
+
+## Research behind the design
+
+- Lichess groups practice positions and puzzles by concrete skill, including checkmates and tactical motifs. The app applies that model to guided exercises and then brings back positions from your own games. [Lichess Practice](https://lichess.org/practice) · [Puzzle Themes](https://lichess.org/training/themes)
+- Retrieval practice and spacing inform the attempt-first workflow and review schedule. The intervals in the app are design choices, with more space after independent solves. [Karpicke and Roediger, 2008](https://doi.org/10.1126/science.1152408) · [Cepeda et al., 2006](https://doi.org/10.1037/0033-2909.132.3.354) · [Dunlosky et al., 2013](https://www.psychologicalscience.org/publications/journals/pspi/learning-techniques.html)
+- Stockfish’s root-move restriction lets the coach compare what you played with the engine’s preferred move from the same position. The opponent can play at a reduced skill level while the coach searches at full strength. [Stockfish UCI commands](https://github.com/official-stockfish/Stockfish/wiki/UCI-%26-Commands)
+
+## v0.4 release notes
+
 
 **GitHub Pages update for existing v0.2/v0.3 installations.** This is a static PWA build with Stockfish 19 Lite. No Node server is needed after GitHub Actions publishes it.
 
